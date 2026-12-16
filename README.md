@@ -1,4 +1,4 @@
-![NullShift Logo](NullShift-Encryption_icon.png)
+<img src="NullShift-Encryption_icon.png" alt="NullShift Logo" width="80" height="80">
 # NullShift-Encryption
 custom Encrypter, Decrypter and KeyGenerator
 the Encrypter can be used to Decrypted and the other way around
