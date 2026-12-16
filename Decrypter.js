@@ -7,6 +7,7 @@ var Key_Path = "key.txt"; // for loading
 
 // file setup
 const fs = require("fs");
+const { stringify } = require("querystring");
 
 function loadFrom(I_path) {
     const data = JSON.parse(fs.readFileSync(I_path, 'utf8'))
@@ -25,17 +26,17 @@ var characterID = 0;
 var output = [];
 var arrayOutput = [];
 for (var value of Input) {
-    output = [];
+    output = "";
     for (var count = 0; count < value.length; count++) {
-        characterID = value[count].charCodeAt(0);
+        characterID = baseKey.indexOf(value[count]);
         // any reversible math
         characterID -= count;
 
         // this below mods the characters with basekey/key length so it doesn't pick over the limit
-        characterID = ((((characterID - 1) % baseKey.length + 1) + baseKey.length) + 1) % baseKey.length;
-        output.push(baseKey[characterID]);
+        characterID = (((characterID % baseKey.length) + baseKey.length)) % baseKey.length;
+        output = output.concat(String.fromCharCode(characterID));
     }
-    // adds the array output to arrayOutput
+    // adds the output to arrayOutput
     arrayOutput.push(output);
     console.log(output);
 }
