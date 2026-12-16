@@ -17,10 +17,6 @@ function loadFrom(I_path) {
 // loads key from key path
 var baseKey = loadFrom(Key_Path);
 
-// splits the input into 1 character chunks in a array
-// example abc turns into ['a', 'b', 'c']
-Input = Array.from(Input);
-
 // encrypter
 var characterID = 0;
 var output = [];
