@@ -1,28 +1,43 @@
-// blocks script from starting
-if (true) {
-    console.log("Stopped script");
-    stop();
-}
-
 // clears console
 console.clear();
 
-// prompts baseKey
-baseKey = 0;
-
 // input
-var input = Array.from("");
+var Input = []; // input to dencrypt
+var Key_Path = "key.txt"; // for loading
 
-// fiters -~| |~- from input
-input = input.slice(3, input.length - 3);
+// file setup
+const fs = require("fs");
 
-// Decrypter
-var characterID = 0;
-var output = "";
-for (var count = 0; count < input.length; count++) {
-    characterID = input[count].charCodeAt(0);
-    characterID -= count;
-    characterID = ((characterID - 1) % 65535) + 1;
-    output = output.concat("", String.fromCharCode(characterID));
+function loadFrom(I_path) {
+    const data = JSON.parse(fs.readFileSync(I_path, 'utf8'))
+    return data;
 }
-console.log(output);
+
+// loads key from key path
+var baseKey = loadFrom(Key_Path);
+
+// splits the input into 1 character chunks in a array
+// example abc turns into ['a', 'b', 'c']
+Input = Array.from(Input);
+
+// encrypter
+var characterID = 0;
+var output = [];
+var arrayOutput = [];
+for (var value of Input) {
+    output = [];
+    for (var count = 0; count < value.length; count++) {
+        characterID = value[count].charCodeAt(0);
+        // any reversible math
+        characterID -= count;
+
+        // this below mods the characters with basekey/key length so it doesn't pick over the limit
+        characterID = ((((characterID - 1) % baseKey.length + 1) + baseKey.length) + 1) % baseKey.length;
+        output.push(baseKey[characterID]);
+    }
+    // adds the array output to arrayOutput
+    arrayOutput.push(output);
+    console.log(output);
+}
+// prints arrayOutput
+console.log(JSON.stringify(arrayOutput));
