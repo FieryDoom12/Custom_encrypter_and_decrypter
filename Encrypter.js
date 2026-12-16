@@ -40,7 +40,8 @@ for (var value of Input) {
     }
     // adds the output to arrayOutput
     arrayOutput.push(output);
-    console.log(output);
+    console.log(JSON.stringify(output));
 }
+arrayOutput = JSON.stringify(arrayOutput)
 // prints arrayOutput
-console.log(JSON.stringify(arrayOutput));
+console.log(arrayOutput);

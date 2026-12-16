@@ -5,7 +5,7 @@ const { stringify } = require("querystring");
 console.clear();
 
 // input
-var Input = []; // input to dencrypt
+var Input = [[]]; // input to dencrypt
 var Key_Path = "key.txt"; // for loading
 
 // file setup
