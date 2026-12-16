@@ -1,3 +1,6 @@
+// setup
+const { stringify } = require("querystring");
+
 // clears console
 console.clear();
 
@@ -7,7 +10,6 @@ var Key_Path = "key.txt"; // for loading
 
 // file setup
 const fs = require("fs");
-const { stringify } = require("querystring");
 
 function loadFrom(I_path) {
     const data = JSON.parse(fs.readFileSync(I_path, 'utf8'))

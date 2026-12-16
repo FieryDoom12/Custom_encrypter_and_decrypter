@@ -1,3 +1,6 @@
+// setup
+const { stringify } = require("querystring");
+
 // clears console
 console.clear();
 
